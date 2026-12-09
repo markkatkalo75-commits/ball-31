@@ -1,0 +1,106 @@
+/* Тетрадь в клетку, синяя ручка, красная проверка учителя */
+:root {
+  --paper: #F7F9FD;
+  --grid: #DCE5F3;
+  --ink: #1F3FB4;
+  --ink-soft: #5B6FB8;
+  --graphite: #23262E;
+  --muted: #5E6575;
+  --red: #D7263D;
+  --marker: #FFE45C;
+  --hand: "Caveat", "Comic Sans MS", cursive;
+  --text: "Manrope", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--text);
+  color: var(--graphite);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Заставка */
+.splash {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; text-align: center;
+}
+.student { width: min(78vw, 320px); height: auto; animation: lift .9s cubic-bezier(.2,.8,.2,1) both; }
+.sheet-head { font: 600 13px var(--text); fill: var(--graphite); }
+.sheet-mark { font: 700 26px var(--hand); fill: var(--red); }
+.sheet-five { font: 700 30px var(--hand); fill: var(--red); }
+.splash-title { font: 700 56px/1 var(--hand); color: var(--ink); margin: 18px 0 4px; }
+.splash-sub { margin: 0; color: var(--muted); font-size: 15px; }
+@keyframes lift { from { transform: translateY(24px) rotate(-2deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Страницы */
+.page { padding: 20px 18px 110px; max-width: 560px; margin: 0 auto; }
+.h1 { font: 700 34px/1.05 var(--hand); color: var(--ink); margin: 6px 0 10px; }
+.lead { font-size: 15px; line-height: 1.5; color: var(--muted); margin: 0 0 18px; max-width: 34em; }
+
+/* Уровни */
+.levels, .sections { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.level {
+  width: 100%; display: flex; gap: 14px; align-items: flex-start; text-align: left;
+  background: #fff; border: 2px solid var(--grid); border-radius: 6px; padding: 14px;
+}
+.level.is-picked { border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.level-text { display: grid; gap: 3px; }
+.level-title { font-weight: 800; font-size: 16px; }
+.level-about { font-size: 14px; color: var(--muted); line-height: 1.4; }
+.level-goal { font: 700 19px var(--hand); color: var(--red); }
+.meter { display: inline-flex; gap: 3px; align-items: flex-end; padding-top: 3px; flex: none; }
+.meter span { width: 5px; border-radius: 1px; background: var(--grid); }
+.meter span:nth-child(1) { height: 8px; } .meter span:nth-child(2) { height: 11px; }
+.meter span:nth-child(3) { height: 14px; } .meter span:nth-child(4) { height: 17px; }
+.meter span:nth-child(5) { height: 20px; }
+.meter span.on { background: var(--ink); }
+.test-later {
+  margin-top: 14px; width: 100%; background: none; border: 2px dashed var(--grid); border-radius: 6px;
+  padding: 12px; color: var(--muted); font-size: 14px;
+}
+.sticky {
+  position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--paper) 30%);
+}
+.cta {
+  display: block; width: 100%; max-width: 524px; margin: 0 auto; border: 0; border-radius: 6px;
+  padding: 16px; background: var(--ink); color: #fff; font-weight: 800; font-size: 16px;
+}
+.cta:disabled { background: var(--ink-soft); opacity: .5; }
+
+/* Главная */
+.home-head { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 18px; }
+.level-chip {
+  display: inline-flex; gap: 8px; align-items: center; flex: none;
+  background: var(--marker); border: 0; border-radius: 3px; padding: 6px 10px; font-size: 13px; font-weight: 600;
+}
+.section {
+  width: 100%; display: flex; gap: 14px; align-items: center; text-align: left;
+  background: #fff; border: 2px solid var(--graphite); border-radius: 6px; padding: 16px 14px;
+  box-shadow: 4px 4px 0 var(--graphite);
+  transition: transform .08s, box-shadow .08s;
+}
+.section:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--graphite); }
+.section-lesson { background: var(--ink); color: #fff; border-color: var(--ink); box-shadow: 4px 4px 0 var(--graphite); padding: 22px 14px; }
+.section-lesson .section-about { color: #D9E1FF; }
+.section-lesson .section-title { font-size: 26px; }
+.section-text { display: grid; gap: 4px; }
+.section-title { font: 700 23px/1.05 var(--hand); }
+.section-about { font-size: 14px; color: var(--muted); line-height: 1.4; }
+.icon { width: 40px; height: 40px; flex: none; }
+.icon-big { width: 64px; height: 64px; color: var(--ink); }
+.ghost { background: none; border: 2px solid var(--ink); color: var(--ink); border-radius: 6px; padding: 12px 18px; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .student { animation: none; }
+  .section { transition: none; }
+}

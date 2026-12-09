@@ -1,0 +1,7 @@
+{
+  "name": "school-bot",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node --env-file=.env index.js" },
+  "dependencies": { "grammy": "^1.48.0" }
+}
