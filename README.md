@@ -5,7 +5,10 @@
 
 ## Деплой
 
-### 1. Mini App → Vercel (бесплатно)
+### 1. Mini App → GitHub Pages (бесплатно)
+Workflow `.github/workflows/pages.yml` собирает `webapp` и публикует при каждом push в main. Settings → Pages → Source: GitHub Actions. Адрес: https://markkatkalo75-commits.github.io/ball-31/
+
+### 1б. Альтернатива: Vercel
 1. Залить репозиторий на GitHub.
 2. vercel.com → Add New Project → выбрать репозиторий → Root Directory: `webapp`, Framework: Vite.
 3. Deploy. Получится адрес вида `https://ball-31.vercel.app`.
