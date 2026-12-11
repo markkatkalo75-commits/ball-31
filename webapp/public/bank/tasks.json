@@ -1,0 +1,257 @@
+{
+ "updated": "2026-12-11",
+ "tasks": [
+  {
+   "id": "demo2027-1",
+   "num": 1,
+   "type": "tires",
+   "img": "demo2027_01.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "195"
+   ],
+   "context": "demo2027_ctx_1_5.png"
+  },
+  {
+   "id": "demo2027-2",
+   "num": 2,
+   "type": "tires",
+   "img": "demo2027_02.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "107,25"
+   ],
+   "context": "demo2027_ctx_1_5.png"
+  },
+  {
+   "id": "demo2027-3",
+   "num": 3,
+   "type": "tires",
+   "img": "demo2027_03.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "549,8"
+   ],
+   "context": "demo2027_ctx_1_5.png"
+  },
+  {
+   "id": "demo2027-4",
+   "num": 4,
+   "type": "tires",
+   "img": "demo2027_04.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "2,75"
+   ],
+   "context": "demo2027_ctx_1_5.png"
+  },
+  {
+   "id": "demo2027-5",
+   "num": 5,
+   "type": "tires",
+   "img": "demo2027_05.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "1,4"
+   ],
+   "context": "demo2027_ctx_1_5.png"
+  },
+  {
+   "id": "demo2027-6",
+   "num": 6,
+   "type": "decimal",
+   "img": "demo2027_06.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "16,12"
+   ]
+  },
+  {
+   "id": "demo2027-7",
+   "num": 7,
+   "type": "roots",
+   "img": "demo2027_07.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "4"
+   ]
+  },
+  {
+   "id": "demo2027-8",
+   "num": 8,
+   "type": "powers",
+   "img": "demo2027_08.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "49"
+   ]
+  },
+  {
+   "id": "demo2027-9",
+   "num": 9,
+   "type": "linear",
+   "img": "demo2027_09.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "-32"
+   ]
+  },
+  {
+   "id": "demo2027-10",
+   "num": 10,
+   "type": "classic",
+   "img": "demo2027_10.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "0,42"
+   ]
+  },
+  {
+   "id": "demo2027-11",
+   "num": 11,
+   "type": "match",
+   "img": "demo2027_11.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "132"
+   ]
+  },
+  {
+   "id": "demo2027-12",
+   "num": 12,
+   "type": "physics",
+   "img": "demo2027_12.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "5"
+   ]
+  },
+  {
+   "id": "demo2027-13",
+   "num": 13,
+   "type": "systems",
+   "img": "demo2027_13.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "2"
+   ]
+  },
+  {
+   "id": "demo2027-14",
+   "num": 14,
+   "type": "geom",
+   "img": "demo2027_14.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "12,5"
+   ]
+  },
+  {
+   "id": "demo2027-15",
+   "num": 15,
+   "type": "angles",
+   "img": "demo2027_15.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "105"
+   ]
+  },
+  {
+   "id": "demo2027-16",
+   "num": 16,
+   "type": "polygons",
+   "img": "demo2027_16.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "196"
+   ]
+  },
+  {
+   "id": "demo2027-17",
+   "num": 17,
+   "type": "trapezoid",
+   "img": "demo2027_17.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "4,5"
+   ]
+  },
+  {
+   "id": "demo2027-18",
+   "num": 18,
+   "type": "length",
+   "img": "demo2027_18.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "5"
+   ]
+  },
+  {
+   "id": "demo2027-19",
+   "num": 19,
+   "type": "true",
+   "img": "demo2027_19.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "1"
+   ]
+  },
+  {
+   "id": "demo2027-20",
+   "num": 20,
+   "type": "inequalities",
+   "img": "demo2027_20.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "solution": "demo2027_20_sol.png"
+  },
+  {
+   "id": "demo2027-21",
+   "num": 21,
+   "type": "motion",
+   "img": "demo2027_21.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "14"
+   ],
+   "solution": "demo2027_21_sol.png"
+  },
+  {
+   "id": "demo2027-22",
+   "num": 22,
+   "type": "piecewise",
+   "img": "demo2027_22.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "solution": "demo2027_22_sol.png"
+  },
+  {
+   "id": "demo2027-23",
+   "num": 23,
+   "type": "quads",
+   "img": "demo2027_23.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "13"
+   ],
+   "solution": "demo2027_23_sol.png"
+  },
+  {
+   "id": "demo2027-24",
+   "num": 24,
+   "type": "circles",
+   "img": "demo2027_24.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "solution": "demo2027_24_sol.png"
+  },
+  {
+   "id": "demo2027-25",
+   "num": 25,
+   "type": "quads",
+   "img": "demo2027_25.png",
+   "source": "Демоверсия ОГЭ-2027",
+   "answer": [
+    "272"
+   ],
+   "solution": "demo2027_25_sol.png"
+  }
+ ]
+}

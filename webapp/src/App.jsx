@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Student from "./Student.jsx";
 import { LEVELS, loadLevel, saveLevel } from "./levels.js";
+import { BankHome, BankNumber, Spravka } from "./bank/Bank.jsx";
 
 const tg = window.Telegram?.WebApp;
 const haptic = (t = "light") => tg?.HapticFeedback?.impactOccurred?.(t);
@@ -15,7 +16,12 @@ const SECTIONS = [
 export default function App() {
   const [screen, setScreen] = useState("splash");
   const [level, setLevel] = useState(null);
-  const [section, setSection] = useState(null);
+  // Маршрут внутри разделов: ["bank"], ["bank", 11], ["bank", "spravka"]
+  const [route, setRoute] = useState([]);
+  const section = route[0] || null;
+  const setSection = (id) => setRoute(id ? [id] : []);
+  const push = (x) => { haptic(); setRoute((r) => [...r, x]); window.scrollTo(0, 0); };
+  const pop = () => { setRoute((r) => r.slice(0, -1)); window.scrollTo(0, 0); };
 
   useEffect(() => {
     const started = Date.now();
@@ -31,10 +37,10 @@ export default function App() {
     const back = tg?.BackButton;
     if (!back) return;
     const canGoBack = section || (screen === "level" && level);
-    const onBack = () => (section ? setSection(null) : setScreen("home"));
+    const onBack = () => (section ? pop() : setScreen("home"));
     if (canGoBack) { back.show(); back.onClick(onBack); } else back.hide();
     return () => back.offClick(onBack);
-  }, [screen, section, level]);
+  }, [screen, route, level]);
 
   if (screen === "splash") return <Splash onSkip={() => setScreen(level ? "home" : "level")} />;
   if (screen === "level")
@@ -44,6 +50,12 @@ export default function App() {
         onPick={(id) => { saveLevel(id); setLevel(id); setScreen("home"); tg?.HapticFeedback?.notificationOccurred?.("success"); }}
       />
     );
+  if (section === "bank") {
+    const sub = route[1];
+    if (sub === "spravka") return <Spravka />;
+    if (typeof sub === "number") return <BankNumber num={sub} />;
+    return <BankHome go={push} />;
+  }
   if (section) return <Section s={SECTIONS.find((x) => x.id === section)} onBack={() => setSection(null)} />;
   return <Home level={level} onLevel={() => setScreen("level")} onOpen={(id) => { haptic(); setSection(id); }} />;
 }

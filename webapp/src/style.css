@@ -12,7 +12,7 @@
   --text: "Manrope", system-ui, -apple-system, sans-serif;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; }
+html, body { margin: 0; overflow-x: hidden; }
 body {
   font-family: var(--text);
   color: var(--graphite);
@@ -104,3 +104,73 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   .student { animation: none; }
   .section { transition: none; }
 }
+
+/* Банк ФИПИ */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.chips-scroll { flex-wrap: nowrap; overflow-x: auto; margin: 0 -18px 14px; padding: 2px 18px 6px; scrollbar-width: none; }
+.chips-scroll::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; border: 2px solid var(--graphite); background: #fff; border-radius: 999px;
+  padding: 7px 13px; font-size: 14px; font-weight: 600;
+}
+.chip b { font-weight: 800; color: var(--ink); margin-left: 2px; }
+.chip.is-on { background: var(--graphite); color: #fff; }
+.chip.is-on b { color: var(--marker); }
+.chip:disabled { border-color: var(--grid); color: var(--muted); background: transparent; }
+.chip:disabled b { color: var(--muted); }
+.spravka-link {
+  width: 100%; text-align: left; background: var(--marker); border: 0; border-radius: 3px;
+  padding: 11px 14px; font-weight: 700; font-size: 15px; margin-bottom: 8px;
+}
+.block { margin-top: 22px; }
+.block-title { font: 700 26px/1.1 var(--hand); color: var(--graphite); margin: 0 0 2px; }
+.block-note { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.nums { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.num {
+  width: 100%; height: 100%; display: grid; gap: 4px; text-align: left; align-content: start;
+  background: #fff; border: 2px solid var(--graphite); border-radius: 6px; padding: 10px 12px 12px;
+  box-shadow: 3px 3px 0 var(--graphite);
+}
+.num:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--graphite); }
+.num-n { font: 700 40px/0.9 var(--hand); color: var(--ink); }
+.num-title { font-weight: 700; font-size: 14px; line-height: 1.25; }
+.num-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.lvl { font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 3px; }
+.lvl-Б { background: #E3ECFF; color: var(--ink); }
+.lvl-П { background: #FFF1C2; color: #7A5A00; }
+.lvl-В { background: #FFE0E4; color: var(--red); }
+.crumb { margin: 0; font: 700 20px var(--hand); color: var(--red); }
+.num-head-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.theory-toggle {
+  width: 100%; text-align: left; background: #fff; border: 2px dashed var(--ink); color: var(--ink);
+  border-radius: 6px; padding: 11px 14px; font-weight: 700; font-size: 15px;
+}
+.theory { background: #fff; border: 2px solid var(--grid); border-top: 0; border-radius: 0 0 6px 6px; padding: 6px 16px 12px; font-size: 14px; line-height: 1.55; }
+.theory ul { padding-left: 18px; margin: 8px 0; }
+.theory li { margin: 4px 0; }
+.theory p { margin: 10px 0 4px; }
+.context { margin: 16px 0 0; background: #fff; border: 2px solid var(--grid); border-radius: 6px; padding: 8px; }
+.context figcaption { font: 700 18px var(--hand); color: var(--red); margin: 0 0 6px 4px; }
+.context img, .task-img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.tasks { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
+.task { background: #fff; border: 2px solid var(--graphite); border-radius: 6px; padding: 10px; }
+.task.is-ok { border-color: #1E8E5A; }
+.task-top { display: flex; gap: 10px; align-items: baseline; margin: 0 2px 8px; font-size: 12px; color: var(--muted); }
+.task-i { font: 700 20px var(--hand); color: var(--ink); }
+.task-done { margin-left: auto; color: #1E8E5A; font-weight: 700; }
+.answer { display: flex; gap: 8px; margin-top: 10px; }
+.answer input {
+  flex: 1; min-width: 0; font: 600 17px var(--text); padding: 11px 12px; border: 2px solid var(--grid);
+  border-radius: 6px; background: var(--paper); color: var(--graphite);
+}
+.answer input:focus { outline: none; border-color: var(--ink); }
+.check { flex: none; border: 0; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 800; padding: 0 16px; }
+.verdict { margin: 8px 2px 0; font-size: 14px; font-weight: 600; }
+.verdict.ok { color: #1E8E5A; font: 700 22px var(--hand); }
+.verdict.bad { color: var(--red); }
+.task-actions { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 2px 0; }
+.link { background: none; border: 0; padding: 4px 0; color: var(--ink); font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.task-img.sol { margin-top: 10px; border-top: 2px dashed var(--grid); padding-top: 10px; }
+.empty { margin-top: 18px; background: #fff; border: 2px dashed var(--grid); border-radius: 6px; padding: 14px 16px; }
+.empty p { margin: 0 0 6px; font-weight: 600; }
+.spravka { margin-bottom: 12px; border: 2px solid var(--grid); background: #fff; }
