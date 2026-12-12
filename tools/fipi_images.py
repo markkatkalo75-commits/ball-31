@@ -28,6 +28,11 @@ paths = set()
 for f in glob.glob(os.path.join(RAW, "*.html")):
     s = open(f, "rb").read().decode("cp1251", "replace")
     paths.update(re.findall(r"docs/DE0E276E497AB3784C3FC4CC20248DC0/questions/[A-Za-z0-9_/.\-]+\.(?:png|gif|jpg|jpeg|svg)", s))
+    # картинки к общим текстам практических заданий 1–5
+    for b in re.split(r'<div class="qblock', s):
+        loc = re.search(r"files_abs_location='([^']+)'", b)
+        if loc:
+            paths.update(loc.group(1) + n for n in re.findall(r"ShowPicture\(['\"]([^'\"]+)['\"]", b))
 paths = sorted(paths)
 print("картинок в заданиях:", len(paths), flush=True)
 if not paths:
