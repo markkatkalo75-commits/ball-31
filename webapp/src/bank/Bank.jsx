@@ -1,22 +1,21 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { BLOCKS, NUMBERS, LEVEL_NAMES } from "./catalog.js";
 import theory from "./theory.json";
 
 const tg = window.Telegram?.WebApp;
 const IMG = import.meta.env.BASE_URL + "bank/img/";
 const SOLVED_KEY = "oge_solved";
+const PAGE = 15;
 
-let tasksCache = null;
-export function useTasks() {
-  const [tasks, setTasks] = useState(tasksCache);
+const DATA = import.meta.env.BASE_URL + "bank/";
+const cache = {};
+function useJson(path) {
+  const [data, setData] = useState(cache[path] ?? null);
   useEffect(() => {
-    if (tasksCache) return;
-    fetch(import.meta.env.BASE_URL + "bank/tasks.json")
-      .then((r) => r.json())
-      .then((d) => { tasksCache = d.tasks; setTasks(d.tasks); })
-      .catch(() => setTasks([]));
-  }, []);
-  return tasks;
+    if (cache[path]) { setData(cache[path]); return; }
+    fetch(DATA + path).then((r) => r.json()).then((d) => { cache[path] = d; setData(d); }).catch(() => setData(false));
+  }, [path]);
+  return data;
 }
 
 function useSolved() {
@@ -31,23 +30,21 @@ function useSolved() {
 
 /* Список номеров: фильтр по уровню, группы по блокам */
 export function BankHome({ go }) {
-  const tasks = useTasks();
+  const index = useJson("index.json");
   const [solved] = useSolved();
   const [level, setLevel] = useState("all");
   const count = useMemo(() => {
     const c = {};
-    (tasks || []).forEach((t) => {
-      c[t.num] ??= { all: 0, done: 0 };
-      c[t.num].all++;
-      if (solved.has(t.id)) c[t.num].done++;
+    if (index) Object.entries(index.ids).forEach(([n, ids]) => {
+      c[n] = { all: ids.length, done: ids.filter((id) => solved.has(id)).length };
     });
     return c;
-  }, [tasks, solved]);
+  }, [index, solved]);
 
   return (
     <main className="page">
       <h1 className="h1">Банк ФИПИ</h1>
-      <p className="lead">Задания разложены по номерам экзамена, уровню сложности и типу. Выбери номер, чтобы тренироваться.</p>
+      <p className="lead">{index ? `${index.total} заданий из открытого банка ФИПИ и демоверсии` : "Задания из открытого банка ФИПИ"}, по номерам экзамена, уровню сложности и типу.</p>
       <div className="chips" role="tablist" aria-label="Уровень сложности">
         {[["all", "Все"], ["Б", "Базовый"], ["П", "Повышенный"], ["В", "Высокий"]].map(([k, l]) => (
           <button key={k} role="tab" aria-selected={level === k} className={"chip" + (level === k ? " is-on" : "")} onClick={() => setLevel(k)}>{l}</button>
@@ -67,11 +64,11 @@ export function BankHome({ go }) {
                 return (
                   <li key={n}>
                     <button className="num" onClick={() => go(n)}>
-                      <span className="num-n">{n}</span>
+                      <span className="num-n">{NUMBERS[n].label || n}</span>
                       <span className="num-title">{NUMBERS[n].title}</span>
                       <span className="num-meta">
                         <span className={"lvl lvl-" + NUMBERS[n].level}>{LEVEL_NAMES[NUMBERS[n].level]}</span>
-                        <span>{c.all ? `${c.done} из ${c.all}` : "скоро"}</span>
+                        <span>{c.all ? `${c.done} из ${c.all}` : "…"}</span>
                       </span>
                     </button>
                   </li>
@@ -87,15 +84,17 @@ export function BankHome({ go }) {
 
 /* Экран номера: типы, теория, задания */
 export function BankNumber({ num }) {
-  const tasks = useTasks();
+  const data = useJson(`n/${num}.json`);
   const [solved, mark] = useSolved();
   const [type, setType] = useState("all");
   const [showTheory, setShowTheory] = useState(false);
+  const [limit, setLimit] = useState(PAGE);
+  useEffect(() => setLimit(PAGE), [type]);
   const info = NUMBERS[num];
-  const list = (tasks || []).filter((t) => t.num === num);
+  const list = data ? data.tasks : [];
   const byType = (id) => list.filter((t) => t.type === id).length;
-  const shown = list.filter((t) => type === "all" || t.type === type);
-  const contexts = [...new Set(shown.map((t) => t.context).filter(Boolean))];
+  const filtered = list.filter((t) => type === "all" || t.type === type);
+  const shown = filtered.slice(0, limit);
 
   return (
     <main className="page">
@@ -123,22 +122,29 @@ export function BankNumber({ num }) {
       </button>
       {showTheory && <Theory text={theory[num]} />}
 
-      {contexts.map((c) => (
-        <figure key={c} className="context">
-          <figcaption>Общий текст к заданиям 1–5</figcaption>
-          <img src={IMG + c} alt="Текст и рисунки к заданиям 1–5" loading="lazy" />
-        </figure>
-      ))}
-
-      {shown.length === 0 ? (
+      {data === null && <p className="block-note">Загружаю задания…</p>}
+      {data && shown.length === 0 ? (
         <div className="empty">
           <p>Заданий этого номера пока нет.</p>
           <p className="block-note">Они появятся после загрузки открытого банка ФИПИ. А пока можно разобрать теорию выше.</p>
         </div>
       ) : (
         <ol className="tasks">
-          {shown.map((t, i) => <TaskCard key={t.id} t={t} i={i + 1} done={solved.has(t.id)} onSolved={() => mark(t.id)} />)}
+          {shown.map((t, i) => (
+            <Fragment key={t.id}>
+              {t.ctx && t.ctx !== shown[i - 1]?.ctx && (
+                <li className="context">
+                  <p className="context-cap">Общий текст к заданиям 1–5. Прочитай его, затем реши задания ниже.</p>
+                  <img src={IMG + data.contexts[t.ctx]} alt="Текст и рисунки к заданиям 1–5" loading="lazy" />
+                </li>
+              )}
+              <TaskCard t={t} i={i + 1} done={solved.has(t.id)} onSolved={() => mark(t.id)} />
+            </Fragment>
+          ))}
         </ol>
+      )}
+      {filtered.length > limit && (
+        <button className="more" onClick={() => setLimit((l) => l + PAGE)}>Показать ещё {Math.min(PAGE, filtered.length - limit)} из {filtered.length - limit}</button>
       )}
     </main>
   );
@@ -182,8 +188,16 @@ function TaskCard({ t, i, done, onSolved }) {
           <button className="check">Проверить</button>
         </form>
       )}
+      {!t.answer && !t.solution && (
+        <div className="selfcheck">
+          <span>Ответ проверим вместе с ИИ-учителем. А пока отметь, если решил.</span>
+          <button className={"chip" + (state === "ok" ? " is-on" : "")} onClick={() => { if (state !== "ok") { setState("ok"); onSolved(); } }}>
+            {state === "ok" ? "Решено" : "Я решил"}
+          </button>
+        </div>
+      )}
       {state === "bad" && <p className="verdict bad">Пока неверно. Проверь вычисления и попробуй ещё раз.</p>}
-      {state === "ok" && <p className="verdict ok">Верно!</p>}
+      {state === "ok" && t.answer && <p className="verdict ok">Верно!</p>}
       <div className="task-actions">
         {t.answer && !part2 && state !== "ok" && (
           <button className="link" onClick={() => setShowAns((v) => !v)}>{showAns ? "Скрыть ответ" : "Показать ответ"}</button>

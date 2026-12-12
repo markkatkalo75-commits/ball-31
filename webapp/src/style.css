@@ -149,9 +149,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .theory ul { padding-left: 18px; margin: 8px 0; }
 .theory li { margin: 4px 0; }
 .theory p { margin: 10px 0 4px; }
-.context { margin: 16px 0 0; background: #fff; border: 2px solid var(--grid); border-radius: 6px; padding: 8px; }
-.context figcaption { font: 700 18px var(--hand); color: var(--red); margin: 0 0 6px 4px; }
-.context img, .task-img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.task-img { display: block; width: 100%; height: auto; border-radius: 3px; }
 .tasks { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
 .task { background: #fff; border: 2px solid var(--graphite); border-radius: 6px; padding: 10px; }
 .task.is-ok { border-color: #1E8E5A; }
@@ -174,3 +172,9 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .empty { margin-top: 18px; background: #fff; border: 2px dashed var(--grid); border-radius: 6px; padding: 14px 16px; }
 .empty p { margin: 0 0 6px; font-weight: 600; }
 .spravka { margin-bottom: 12px; border: 2px solid var(--grid); background: #fff; }
+.context { background: #FFFBEA; border: 2px solid var(--marker); border-radius: 6px; padding: 10px; }
+.context-cap { margin: 0 2px 8px; font: 700 18px/1.2 var(--hand); color: #7A5A00; }
+.context img { display: block; width: 100%; height: auto; }
+.more { width: 100%; margin-top: 14px; background: #fff; border: 2px solid var(--graphite); border-radius: 6px; padding: 12px; font-weight: 700; }
+.selfcheck { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 10px 2px 0; font-size: 13px; color: var(--muted); }
+.selfcheck .chip { flex: none; }

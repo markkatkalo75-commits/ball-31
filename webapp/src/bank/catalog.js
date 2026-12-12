@@ -2,7 +2,7 @@
 export const LEVEL_NAMES = { Б: "Базовый", П: "Повышенный", В: "Высокий" };
 
 export const BLOCKS = [
-  { id: "practice", title: "Практические задачи", nums: [1, 2, 3, 4, 5], note: "Один сюжет на пять заданий" },
+  { id: "practice", title: "Практические задачи", nums: [1], note: "Задания 1–5: один сюжет с общим текстом и рисунками" },
   { id: "algebra", title: "Алгебра", nums: [6, 7, 8, 9, 10, 11, 12, 13, 14] },
   { id: "geometry", title: "Геометрия", nums: [15, 16, 17, 18, 19] },
   { id: "p2algebra", title: "Вторая часть: алгебра", nums: [20, 21, 22], note: "Развёрнутое решение, 2 балла" },
@@ -12,17 +12,13 @@ export const BLOCKS = [
 const PRACTICE_TYPES = [
   ["tires", "Шины"], ["flat", "План квартиры"], ["plot", "План участка"], ["tariffs", "Тарифы"],
   ["stove", "Печь для бани"], ["greenhouse", "Теплица"], ["paper", "Листы бумаги"],
-  ["map", "План местности и маршруты"], ["osago", "Страхование ОСАГО"],
+  ["map", "Деревни и маршруты"], ["osago", "Страхование ОСАГО"], ["other", "Другие сюжеты"],
 ];
 
 const t = (pairs) => pairs.map(([id, title]) => ({ id, title }));
 
 export const NUMBERS = {
-  1: { title: "Практическая задача 1", level: "Б", types: t(PRACTICE_TYPES) },
-  2: { title: "Практическая задача 2", level: "Б", types: t(PRACTICE_TYPES) },
-  3: { title: "Практическая задача 3", level: "Б", types: t(PRACTICE_TYPES) },
-  4: { title: "Практическая задача 4", level: "Б", types: t(PRACTICE_TYPES) },
-  5: { title: "Практическая задача 5", level: "Б", types: t(PRACTICE_TYPES) },
+  1: { title: "Задания 1–5 по сюжетам", label: "1–5", level: "Б", types: t(PRACTICE_TYPES) },
   6: { title: "Вычисления с дробями", level: "Б", types: t([["common", "Обыкновенные дроби"], ["decimal", "Десятичные дроби"], ["mixed", "Смешанные вычисления"]]) },
   7: { title: "Числа на прямой", level: "Б", types: t([["compare", "Сравнение чисел"], ["roots", "Корни на прямой"], ["statements", "Утверждения о числах"]]) },
   8: { title: "Степени и корни", level: "Б", types: t([["powers", "Степени"], ["roots", "Корни"], ["expr", "Выражения со степенями"]]) },
