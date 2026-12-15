@@ -166,6 +166,12 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .verdict { margin: 8px 2px 0; font-size: 14px; font-weight: 600; }
 .verdict.ok { color: #1E8E5A; font: 700 22px var(--hand); }
 .verdict.bad { color: var(--red); }
+.teacher-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 10px;
+  padding: 11px 12px; border: 2px solid var(--ink); border-radius: 6px; background: var(--marker);
+  color: var(--ink); font: 800 15px var(--text); box-shadow: 3px 3px 0 var(--ink);
+}
+.teacher-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .task-actions { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 2px 0; }
 .link { background: none; border: 0; padding: 4px 0; color: var(--ink); font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .task-img.sol { margin-top: 10px; border-top: 2px dashed var(--grid); padding-top: 10px; }

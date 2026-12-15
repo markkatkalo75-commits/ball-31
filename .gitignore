@@ -3,4 +3,3 @@ dist/
 .env
 .DS_Store
 __pycache__/
-tools/ai_answers_state.json

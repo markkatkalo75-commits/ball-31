@@ -150,6 +150,14 @@ export function BankNumber({ num }) {
   );
 }
 
+const BOT = "ball_31_bot";
+function openTeacher(t) {
+  const link = `https://t.me/${BOT}?start=t_${t.num}_${t.id}`;
+  tg?.HapticFeedback?.impactOccurred?.("light");
+  if (tg?.openTelegramLink) tg.openTelegramLink(link);
+  else window.open(link, "_blank");
+}
+
 const norm = (s) => String(s).trim().toLowerCase().replace(/\s+/g, "").replace(/\./g, ",").replace(/[−–—]/g, "-").replace(/км\/ч|см|мм|м$/g, "");
 
 export function TaskCard({ t, i, done, onSolved, label }) {
@@ -190,7 +198,7 @@ export function TaskCard({ t, i, done, onSolved, label }) {
       )}
       {!t.answer && !t.solution && (
         <div className="selfcheck">
-          <span>Ответ проверим вместе с ИИ-учителем. А пока отметь, если решил.</span>
+          <span>Реши и проверь ответ с ИИ-учителем или просто отметь, если решил.</span>
           <button className={"chip" + (state === "ok" ? " is-on" : "")} onClick={() => { if (state !== "ok") { setState("ok"); onSolved(); } }}>
             {state === "ok" ? "Решено" : "Я решил"}
           </button>
@@ -198,6 +206,9 @@ export function TaskCard({ t, i, done, onSolved, label }) {
       )}
       {state === "bad" && <p className="verdict bad">Пока неверно. Проверь вычисления и попробуй ещё раз.</p>}
       {state === "ok" && t.answer && <p className="verdict ok">Верно!</p>}
+      <button className="teacher-btn" onClick={() => openTeacher(t)}>
+        <span aria-hidden="true">✦</span> Решить и проверить с ИИ-учителем
+      </button>
       <div className="task-actions">
         {t.answer && !part2 && state !== "ok" && (
           <button className="link" onClick={() => setShowAns((v) => !v)}>{showAns ? "Скрыть ответ" : "Показать ответ"}</button>

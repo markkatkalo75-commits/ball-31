@@ -15,7 +15,7 @@ Workflow `.github/workflows/pages.yml` собирает `webapp` и публик
 
 ### 2. Бот → Railway (или любой VPS с Docker)
 1. railway.com → New Project → Deploy from GitHub → Root Directory: `bot`.
-2. Variables: `BOT_TOKEN` (от @BotFather), `WEBAPP_URL` (адрес из шага 1).
+2. Variables: `BOT_TOKEN` (от @BotFather), `WEBAPP_URL` (адрес из шага 1), `GEMINI_API_KEY` (бесплатный ключ из aistudio.google.com — для ИИ-учителя).
 3. Deploy. Бот работает через long polling, домен и вебхук не нужны.
    Альтернатива: `docker build -t ball31-bot bot && docker run -d --restart=always -e BOT_TOKEN=... -e WEBAPP_URL=... ball31-bot`
 
