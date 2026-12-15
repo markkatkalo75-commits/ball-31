@@ -3,13 +3,13 @@ import { BLOCKS, NUMBERS, LEVEL_NAMES } from "./catalog.js";
 import theory from "./theory.json";
 
 const tg = window.Telegram?.WebApp;
-const IMG = import.meta.env.BASE_URL + "bank/img/";
+export const IMG = import.meta.env.BASE_URL + "bank/img/";
 const SOLVED_KEY = "oge_solved";
 const PAGE = 15;
 
 const DATA = import.meta.env.BASE_URL + "bank/";
 const cache = {};
-function useJson(path) {
+export function useJson(path) {
   const [data, setData] = useState(cache[path] ?? null);
   useEffect(() => {
     if (cache[path]) { setData(cache[path]); return; }
@@ -18,7 +18,7 @@ function useJson(path) {
   return data;
 }
 
-function useSolved() {
+export function useSolved() {
   const [solved, setSolved] = useState(() => new Set(JSON.parse(localStorage.getItem(SOLVED_KEY) || "[]")));
   const mark = (id) => setSolved((s) => {
     const n = new Set(s).add(id);
@@ -152,7 +152,7 @@ export function BankNumber({ num }) {
 
 const norm = (s) => String(s).trim().toLowerCase().replace(/\s+/g, "").replace(/\./g, ",").replace(/[−–—]/g, "-").replace(/км\/ч|см|мм|м$/g, "");
 
-function TaskCard({ t, i, done, onSolved }) {
+export function TaskCard({ t, i, done, onSolved, label }) {
   const [value, setValue] = useState("");
   const [state, setState] = useState(done ? "ok" : "idle");
   const [showAns, setShowAns] = useState(false);
@@ -171,7 +171,7 @@ function TaskCard({ t, i, done, onSolved }) {
   return (
     <li className={"task" + (state === "ok" ? " is-ok" : "")}>
       <div className="task-top">
-        <span className="task-i">№ {i}</span>
+        <span className="task-i">{label || `№ ${i}`}</span>
         <span className="task-src">{t.source}</span>
         {state === "ok" && <span className="task-done">решено</span>}
       </div>
