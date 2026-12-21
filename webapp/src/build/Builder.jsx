@@ -85,8 +85,8 @@ async function buildVariant(cfg, solved) {
   };
 }
 
-export const loadVariant = () => JSON.parse(localStorage.getItem(VARIANT_KEY) || "null");
-const saveVariant = (v) => localStorage.setItem(VARIANT_KEY, JSON.stringify(v));
+export const loadVariant = (key = VARIANT_KEY) => JSON.parse(localStorage.getItem(key) || "null");
+export const saveVariant = (v, key = VARIANT_KEY) => localStorage.setItem(key, JSON.stringify(v));
 
 /* ---------- экран сборки ---------- */
 export function Builder({ level, go }) {
@@ -316,8 +316,8 @@ function StartButton({ busy, disabled, onClick, children }) {
 }
 
 /* ---------- прохождение ---------- */
-export function VariantRun({ back }) {
-  const [v, setV] = useState(loadVariant);
+export function VariantRun({ back, store = VARIANT_KEY, again = "Собрать новый вариант" }) {
+  const [v, setV] = useState(() => loadVariant(store));
   const [, markGlobal] = useSolved();
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
@@ -327,13 +327,13 @@ export function VariantRun({ back }) {
   }, [v]);
   if (!v) return <main className="page"><p className="lead">Вариант не найден. Собери новый.</p></main>;
 
-  const update = (patch) => { const nv = { ...v, ...patch }; saveVariant(nv); setV(nv); };
+  const update = (patch) => { const nv = { ...v, ...patch }; saveVariant(nv, store); setV(nv); };
   const mark = (t) => { markGlobal(t.id); update({ marks: { ...v.marks, [t.id]: true } }); };
   const done = Object.keys(v.marks).length;
   const left = v.minutes ? Math.max(0, v.started + v.minutes * 60000 - now) : 0;
   const mm = Math.floor(left / 60000), ss = Math.floor((left % 60000) / 1000);
 
-  if (v.finished) return <Summary v={v} back={back} />;
+  if (v.finished) return <Summary v={v} back={back} store={store} again={again} />;
 
   return (
     <main className="page">
@@ -366,7 +366,10 @@ export function VariantRun({ back }) {
   );
 }
 
-function Summary({ v, back }) {
+// Рекомендуемая ФИПИ шкала перевода первичного балла в отметку
+const grade = (p) => (p >= 22 ? 5 : p >= 15 ? 4 : p >= 8 ? 3 : 2);
+
+function Summary({ v, back, store, again }) {
   const mins = Math.round(((v.ended || Date.now()) - v.started) / 60000);
   const byNum = useMemo(() => {
     const m = {};
@@ -379,12 +382,19 @@ function Summary({ v, back }) {
     return Object.entries(m).sort((a, b) => (a[0] === "1–5" ? 0 : +a[0]) - (b[0] === "1–5" ? 0 : +b[0]));
   }, [v]);
   const ok = Object.keys(v.marks).length;
+  const points = v.tasks.reduce((sum, t) => sum + (v.marks[t.id] ? (t.num >= 20 ? 2 : 1) : 0), 0);
   const weak = byNum.filter(([, x]) => x.ok < x.all).map(([n]) => n);
   return (
     <main className="page">
       <p className="crumb">Итоги</p>
       <h1 className="h1">{ok} из {v.tasks.length}</h1>
       <p className="lead">{v.title}. Время: {mins} мин.</p>
+      {v.scoring && (
+        <p className="score">
+          <b>{points}</b> из 31 первичных баллов, примерная отметка <b>«{grade(points)}»</b>.
+          <span>Задания 20–25 считаются по 2 балла, если ты отметил их решёнными. Шкала — рекомендация ФИПИ, регион может её менять.</span>
+        </p>
+      )}
       <ul className="summary">
         {byNum.map(([n, x]) => (
           <li key={n} className={x.ok === x.all ? "is-ok" : "is-bad"}>
@@ -395,7 +405,7 @@ function Summary({ v, back }) {
       </ul>
       {weak.length > 0 && <p className="form-text">Стоит повторить: {weak.map((n) => "№" + n).join(", ")}. Открой эти номера в «Банке ФИПИ», там теория и задания по типам.</p>}
       <div className="sticky">
-        <button className="cta" onClick={() => { localStorage.removeItem(VARIANT_KEY); back(); }}>Собрать новый вариант</button>
+        <button className="cta" onClick={() => { localStorage.removeItem(store); back(); }}>{again}</button>
       </div>
     </main>
   );

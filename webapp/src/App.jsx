@@ -3,6 +3,7 @@ import Student from "./Student.jsx";
 import { LEVELS, loadLevel, saveLevel } from "./levels.js";
 import { BankHome, BankNumber, Spravka } from "./bank/Bank.jsx";
 import { Builder, VariantRun } from "./build/Builder.jsx";
+import { DemoHome, DEMO_KEY } from "./demo/Demo.jsx";
 
 const tg = window.Telegram?.WebApp;
 const haptic = (t = "light") => tg?.HapticFeedback?.impactOccurred?.(t);
@@ -10,7 +11,7 @@ const haptic = (t = "light") => tg?.HapticFeedback?.impactOccurred?.(t);
 const SECTIONS = [
   { id: "lesson", title: "Урок с ИИ-учителем", about: "Разбираем темы по твоему уровню, с подсказками, а не готовыми ответами.", icon: "lesson" },
   { id: "bank", title: "Банк ФИПИ", about: "Задания из открытого банка, по номерам 1–25.", icon: "bank" },
-  { id: "demo", title: "Демоверсии", about: "Официальные варианты ФИПИ с ответами и критериями.", icon: "demo" },
+  { id: "demo", title: "Демоверсии", about: "Официальный вариант ФИПИ: реши как на экзамене и узнай отметку.", icon: "demo" },
   { id: "build", title: "Собрать вариант с ИИ", about: "Полный вариант, один номер или задания по нарастающей сложности.", icon: "build" },
 ];
 
@@ -60,6 +61,10 @@ export default function App() {
   if (section === "build") {
     if (route[1] === "run") return <VariantRun back={pop} />;
     return <Builder level={level} go={push} />;
+  }
+  if (section === "demo") {
+    if (route[1] === "run") return <VariantRun back={pop} store={DEMO_KEY} again="К демоверсиям" />;
+    return <DemoHome go={push} />;
   }
   if (section) return <Section s={SECTIONS.find((x) => x.id === section)} onBack={() => setSection(null)} />;
   return <Home level={level} onLevel={() => setScreen("level")} onOpen={(id) => { haptic(); setSection(id); }} />;
