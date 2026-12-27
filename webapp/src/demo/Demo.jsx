@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { loadVariant, saveVariant } from "../build/Builder.jsx";
 
 const tg = window.Telegram?.WebApp;
@@ -50,6 +50,103 @@ async function buildDemo(demo, run) {
   };
 }
 
+export const varKey = (n) => `oge_var_${n}`;
+const PLOTS = { tires: "Шины", map: "Карта и маршруты", plot: "Участок", paper: "Бумага", flat: "Квартира", stove: "Печь для бани", tariffs: "Тарифы", greenhouse: "Теплица", osago: "ОСАГО" };
+
+async function buildBankVariant(v) {
+  const nums = [...new Set(v.tasks.map((t) => t.num))];
+  const files = Object.fromEntries(await Promise.all(nums.map(async (n) => [n, await fetch(`${BASE}bank/n/${n}.json`).then((r) => r.json())])));
+  const tasks = v.tasks.map((ref) => ({ ...files[ref.num].tasks.find((t) => t.id === ref.id), ...(ref.slot ? { slot: ref.slot } : {}) }));
+  return {
+    id: Date.now(),
+    title: `Вариант ${v.n}`,
+    mode: "bank",
+    scoring: true,
+    minutes: 0,
+    started: Date.now(),
+    tasks,
+    contexts: { [v.ctx]: files[1].contexts[v.ctx] },
+    marks: {},
+    finished: false,
+  };
+}
+
+function variantState(n) {
+  const v = loadVariant(varKey(n));
+  if (!v) return { status: "new" };
+  const points = v.tasks.reduce((s, t) => s + (v.marks[t.id] ? (t.num >= 20 ? 2 : 1) : 0), 0);
+  return { status: v.finished ? "done" : "going", points, marked: Object.keys(v.marks).length, total: v.tasks.length };
+}
+
+function BankVariants({ go }) {
+  const [list, setList] = useState(null);
+  const [open, setOpen] = useState(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { fetch(`${BASE}bank/variants.json`).then((r) => r.json()).then((d) => setList(d.variants)); }, []);
+  if (!list) return <p className="form-hint">Загружаю варианты…</p>;
+
+  async function start(v, minutes) {
+    setBusy(true);
+    tg?.HapticFeedback?.impactOccurred?.("medium");
+    const run = await buildBankVariant(v);
+    run.minutes = minutes;
+    saveVariant(run, varKey(v.n));
+    setBusy(false);
+    go("v" + v.n);
+  }
+
+  const sel = list.find((v) => v.n === open);
+  const st = sel && variantState(sel.n);
+  return (
+    <section className="variants">
+      <h2 className="demo-title">{list.length} тренировочных вариантов</h2>
+      <p className="demo-note">Собраны из открытого банка ФИПИ по структуре демоверсии 2027: задания 1–5 на одном сюжете и задания 6–25. Задания в вариантах не повторяются.</p>
+      <ul className="var-grid">
+        {list.map((v) => {
+          const s = variantState(v.n);
+          return (
+            <li key={v.n}>
+              <button className={`var-tile is-${s.status}` + (open === v.n ? " is-open" : "")} onClick={() => { tg?.HapticFeedback?.selectionChanged?.(); setOpen(open === v.n ? null : v.n); }}>
+                <span className="var-n">{v.n}</span>
+                <span className="var-meta">{s.status === "done" ? `${s.points} б.` : s.status === "going" ? `${s.marked}/${s.total}` : ""}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {sel && (
+        <div className="var-panel">
+          <p className="var-panel-title">Вариант {sel.n}</p>
+          <p className="demo-note">Сюжет заданий 1–5: {PLOTS[sel.plot] || "практическая задача"}.{" "}
+            {st.status === "done" && `Решён: ${st.points} из 31 балла.`}
+            {st.status === "going" && `Начат: отмечено ${st.marked} из ${st.total}.`}
+          </p>
+          <div className="demo-runs">
+            {st.status === "going" && (
+              <button className="demo-run is-main" onClick={() => go("v" + sel.n)}>
+                <span className="demo-run-title">Продолжить</span>
+              </button>
+            )}
+            {st.status === "done" && (
+              <button className="demo-run" onClick={() => go("v" + sel.n)}>
+                <span className="demo-run-title">Посмотреть итоги</span>
+              </button>
+            )}
+            <button className={"demo-run" + (st.status === "new" ? " is-main" : "")} disabled={busy} onClick={() => start(sel, 235)}>
+              <span className="demo-run-title">{busy ? "Готовлю…" : st.status === "new" ? "Решать как на экзамене" : "Начать заново на время"}</span>
+              <span className="demo-run-about">Таймер 3 ч 55 мин, в конце баллы и отметка.</span>
+            </button>
+            <button className="demo-run" disabled={busy} onClick={() => start(sel, 0)}>
+              <span className="demo-run-title">{st.status === "new" ? "Без таймера" : "Начать заново без таймера"}</span>
+            </button>
+          </div>
+          <p className="form-hint">У заданий из банка ФИПИ нет опубликованных ответов. Отмечай решённые сам или нажми «Решить и проверить с ИИ-учителем».</p>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function openDoc(file) {
   const url = new URL(`${BASE}docs/${file}`, location.href).href;
   if (tg?.openLink) tg.openLink(url);
@@ -70,7 +167,7 @@ export function DemoHome({ go }) {
 
   return (
     <main className="page">
-      <h1 className="h1">Демоверсии</h1>
+      <h1 className="h1">Демоверсии и варианты</h1>
       <p className="lead">Официальный вариант ФИПИ: такой же по структуре, как на настоящем ОГЭ. Реши его как на экзамене и узнай свою примерную отметку.</p>
 
       {current && !current.finished && (
@@ -118,6 +215,8 @@ export function DemoHome({ go }) {
           </ul>
         </section>
       ))}
+
+      <BankVariants go={go} />
 
       <section className="demo-scale">
         <h2 className="demo-title">Как баллы переводятся в отметку</h2>

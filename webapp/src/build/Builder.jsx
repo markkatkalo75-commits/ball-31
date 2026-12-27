@@ -316,7 +316,7 @@ function StartButton({ busy, disabled, onClick, children }) {
 }
 
 /* ---------- прохождение ---------- */
-export function VariantRun({ back, store = VARIANT_KEY, again = "Собрать новый вариант" }) {
+export function VariantRun({ back, store = VARIANT_KEY, again = "Собрать новый вариант", keep = false }) {
   const [v, setV] = useState(() => loadVariant(store));
   const [, markGlobal] = useSolved();
   const [now, setNow] = useState(Date.now());
@@ -333,7 +333,7 @@ export function VariantRun({ back, store = VARIANT_KEY, again = "Собрать 
   const left = v.minutes ? Math.max(0, v.started + v.minutes * 60000 - now) : 0;
   const mm = Math.floor(left / 60000), ss = Math.floor((left % 60000) / 1000);
 
-  if (v.finished) return <Summary v={v} back={back} store={store} again={again} />;
+  if (v.finished) return <Summary v={v} back={back} store={store} again={again} keep={keep} />;
 
   return (
     <main className="page">
@@ -369,7 +369,7 @@ export function VariantRun({ back, store = VARIANT_KEY, again = "Собрать 
 // Рекомендуемая ФИПИ шкала перевода первичного балла в отметку
 const grade = (p) => (p >= 22 ? 5 : p >= 15 ? 4 : p >= 8 ? 3 : 2);
 
-function Summary({ v, back, store, again }) {
+function Summary({ v, back, store, again, keep }) {
   const mins = Math.round(((v.ended || Date.now()) - v.started) / 60000);
   const byNum = useMemo(() => {
     const m = {};
@@ -405,7 +405,7 @@ function Summary({ v, back, store, again }) {
       </ul>
       {weak.length > 0 && <p className="form-text">Стоит повторить: {weak.map((n) => "№" + n).join(", ")}. Открой эти номера в «Банке ФИПИ», там теория и задания по типам.</p>}
       <div className="sticky">
-        <button className="cta" onClick={() => { localStorage.removeItem(store); back(); }}>{again}</button>
+        <button className="cta" onClick={() => { if (!keep) localStorage.removeItem(store); back(); }}>{again}</button>
       </div>
     </main>
   );

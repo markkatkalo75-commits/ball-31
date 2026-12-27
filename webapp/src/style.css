@@ -283,3 +283,22 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .score { background: var(--marker); border-radius: 4px; padding: 12px 14px; margin: 0 0 16px; font-size: 15px; line-height: 1.4; }
 .score b { font-size: 18px; }
 .score span { display: block; margin-top: 4px; font-size: 12px; color: #5c4d00; }
+
+/* Готовые варианты */
+.variants { margin-bottom: 22px; }
+.variants .demo-note { margin-bottom: 12px; }
+.var-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.var-tile {
+  width: 100%; aspect-ratio: 1; display: grid; place-items: center; align-content: center; gap: 0;
+  border: 2px solid var(--graphite); border-radius: 6px; background: #fff; box-shadow: 2px 2px 0 var(--graphite); padding: 0;
+}
+.var-n { font: 700 26px/1 var(--hand); color: var(--ink); }
+.var-meta { font-size: 11px; font-weight: 700; color: var(--muted); min-height: 13px; }
+.var-tile.is-going { background: #FFFBEA; border-color: #C9A800; }
+.var-tile.is-done { background: #E7F6EE; border-color: #1E8E5A; }
+.var-tile.is-done .var-meta { color: #1E8E5A; }
+.var-tile.is-open { background: var(--ink); border-color: var(--ink); }
+.var-tile.is-open .var-n, .var-tile.is-open .var-meta { color: #fff; }
+.var-panel { margin-top: 12px; background: #fff; border: 2px solid var(--ink); border-radius: 6px; padding: 12px 14px; }
+.var-panel-title { margin: 0; font: 700 24px var(--hand); color: var(--ink); }
+.var-panel .demo-note { margin: 2px 0 10px; }

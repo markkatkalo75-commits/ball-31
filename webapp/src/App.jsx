@@ -3,7 +3,7 @@ import Student from "./Student.jsx";
 import { LEVELS, loadLevel, saveLevel } from "./levels.js";
 import { BankHome, BankNumber, Spravka } from "./bank/Bank.jsx";
 import { Builder, VariantRun } from "./build/Builder.jsx";
-import { DemoHome, DEMO_KEY } from "./demo/Demo.jsx";
+import { DemoHome, DEMO_KEY, varKey } from "./demo/Demo.jsx";
 
 const tg = window.Telegram?.WebApp;
 const haptic = (t = "light") => tg?.HapticFeedback?.impactOccurred?.(t);
@@ -11,7 +11,7 @@ const haptic = (t = "light") => tg?.HapticFeedback?.impactOccurred?.(t);
 const SECTIONS = [
   { id: "lesson", title: "Урок с ИИ-учителем", about: "Разбираем темы по твоему уровню, с подсказками, а не готовыми ответами.", icon: "lesson" },
   { id: "bank", title: "Банк ФИПИ", about: "Задания из открытого банка, по номерам 1–25.", icon: "bank" },
-  { id: "demo", title: "Демоверсии", about: "Официальный вариант ФИПИ: реши как на экзамене и узнай отметку.", icon: "demo" },
+  { id: "demo", title: "Демоверсии и варианты", about: "Демоверсия 2027 и 30 готовых вариантов из банка ФИПИ: реши как на экзамене и узнай отметку.", icon: "demo" },
   { id: "build", title: "Собрать вариант с ИИ", about: "Полный вариант, один номер или задания по нарастающей сложности.", icon: "build" },
 ];
 
@@ -64,6 +64,8 @@ export default function App() {
   }
   if (section === "demo") {
     if (route[1] === "run") return <VariantRun back={pop} store={DEMO_KEY} again="К демоверсиям" />;
+    const vn = /^v(\d+)$/.exec(route[1] || "");
+    if (vn) return <VariantRun key={vn[1]} back={pop} store={varKey(vn[1])} again="К вариантам" keep />;
     return <DemoHome go={push} />;
   }
   if (section) return <Section s={SECTIONS.find((x) => x.id === section)} onBack={() => setSection(null)} />;
