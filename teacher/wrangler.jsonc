@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ball31-teacher",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "ai": { "binding": "AI" },
+  // Счётчик вопросов: по одному объекту на ученика
+  "durable_objects": { "bindings": [{ "name": "QUOTA", "class_name": "Quota" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Quota"] }],
+  // BOT_ID (цифры токена бота до двоеточия, это не секрет) задаётся в панели Cloudflare.
+  "keep_vars": true,
+  "vars": {
+    "ALLOWED_ORIGIN": "https://markkatkalo75-commits.github.io",
+    "MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "DAILY_LIMIT": "30"
+  }
+}

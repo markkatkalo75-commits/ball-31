@@ -3,6 +3,7 @@ import Student from "./Student.jsx";
 import { LEVELS, loadLevel, saveLevel } from "./levels.js";
 import { BankHome, BankNumber, Spravka } from "./bank/Bank.jsx";
 import { Builder, VariantRun } from "./build/Builder.jsx";
+import { LessonHome, LessonRun } from "./lesson/Lesson.jsx";
 import { DemoHome, DEMO_KEY, varKey } from "./demo/Demo.jsx";
 
 const tg = window.Telegram?.WebApp;
@@ -52,6 +53,10 @@ export default function App() {
         onPick={(id) => { saveLevel(id); setLevel(id); setScreen("home"); tg?.HapticFeedback?.notificationOccurred?.("success"); }}
       />
     );
+  if (section === "lesson") {
+    if (route[1]) return <LessonRun key={route[1]} id={route[1]} level={level} back={pop} open={(id) => { setRoute(["lesson", id]); window.scrollTo(0, 0); }} toBank={(n) => { setRoute(["bank", n]); window.scrollTo(0, 0); }} />;
+    return <LessonHome level={level} go={push} />;
+  }
   if (section === "bank") {
     const sub = route[1];
     if (sub === "spravka") return <Spravka />;
@@ -68,7 +73,6 @@ export default function App() {
     if (vn) return <VariantRun key={vn[1]} back={pop} store={varKey(vn[1])} again="К вариантам" keep />;
     return <DemoHome go={push} />;
   }
-  if (section) return <Section s={SECTIONS.find((x) => x.id === section)} onBack={() => setSection(null)} />;
   return <Home level={level} onLevel={() => setScreen("level")} onOpen={(id) => { haptic(); setSection(id); }} />;
 }
 
@@ -154,18 +158,7 @@ function Home({ level, onLevel, onOpen }) {
   );
 }
 
-function Section({ s, onBack }) {
-  return (
-    <main className="page">
-      <Icon name={s.icon} big />
-      <h1 className="h1">{s.title}</h1>
-      <p className="lead">Раздел готовится. Скоро здесь появится: {s.about.toLowerCase()}</p>
-      <button className="ghost" onClick={onBack}>На главную</button>
-    </main>
-  );
-}
-
-function Icon({ name, big }) {
+function Icon({ name }) {
   const p = { fill: "none", stroke: "currentColor", strokeWidth: 2.4, strokeLinecap: "round", strokeLinejoin: "round" };
   const paths = {
     lesson: (<><path {...p} d="M8 34V10h20a6 6 0 016 6v18" /><path {...p} d="M8 34h26" /><path {...p} d="M14 18h12M14 24h8" /><circle {...p} cx="34" cy="10" r="4" /></>),
@@ -173,5 +166,5 @@ function Icon({ name, big }) {
     demo: (<><path {...p} d="M12 6h16l6 6v26H12z" /><path {...p} d="M28 6v6h6" /><path {...p} d="M17 24l4 4 8-9" /></>),
     build: (<><path {...p} d="M10 30l14-14 4 4-14 14H10z" /><path {...p} d="M27 9l2-4 2 4 4 2-4 2-2 4-2-4-4-2z" /></>),
   };
-  return <svg className={"icon" + (big ? " icon-big" : "")} viewBox="0 0 44 44" aria-hidden="true">{paths[name]}</svg>;
+  return <svg className="icon" viewBox="0 0 44 44" aria-hidden="true">{paths[name]}</svg>;
 }

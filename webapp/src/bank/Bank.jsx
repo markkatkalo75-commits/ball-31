@@ -158,7 +158,7 @@ function openTeacher(t) {
   else window.open(link, "_blank");
 }
 
-const norm = (s) => String(s).trim().toLowerCase().replace(/\s+/g, "").replace(/\./g, ",").replace(/[−–—]/g, "-").replace(/км\/ч|см|мм|м$/g, "");
+export const norm = (s) => String(s).trim().toLowerCase().replace(/\s+/g, "").replace(/\./g, ",").replace(/[−–—]/g, "-").replace(/км\/ч|см|мм|м$/g, "");
 
 export function TaskCard({ t, i, done, onSolved, label }) {
   const [value, setValue] = useState("");
